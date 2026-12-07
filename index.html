@@ -4,7 +4,6 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-  <!-- ✏️ SEO: título e descrição que aparecem no Google e ao compartilhar o link -->
   <title>Clewerton Santos | IA, Segurança da Informação e DevSecOps</title>
   <meta name="description" content="Portfólio de Clewerton de Souza Santos — Assistente de TI na Conab, estudante de Sistemas de Informação (UEA) e Defesa Cibernética (FMF). IA aplicada à segurança cibernética.">
   <meta name="author" content="Clewerton de Souza Santos">
@@ -15,33 +14,19 @@
   <meta name="theme-color" content="#0b0f1a">
   <link rel="icon" href="img/perfil/favicon.svg" type="image/svg+xml">
 
-  <!-- Fontes e ícones -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" integrity="sha512-iecdLmaskl7CVkqkXNQ/ZH/XLlvWZOJyj7Yy7tcenmpD1ypASozpmT/E0iPtmFIB46ZmdtAc9eNBvH0H/ZpiBw==" crossorigin="anonymous" referrerpolicy="no-referrer">
 
-  <!-- Estilos: variaveis.css = cores e fontes (troque o tema por lá) -->
   <link rel="stylesheet" href="css/variaveis.css">
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-  <!--
-    ============================================================
-    COMO ESTE SITE FUNCIONA
-    O conteúdo (textos, projetos, cursos, eventos...) NÃO fica
-    neste HTML: ele está em js/dados.js. Este arquivo só tem a
-    "estrutura" das seções; o js/script.js preenche cada uma.
-    Para criar uma seção nova, veja o passo a passo no README.md.
-    ============================================================
-  -->
-
-  <!-- ===== CABEÇALHO / MENU ===== -->
   <header class="cabecalho" id="cabecalho">
     <a href="#inicio" class="logo" id="logo" aria-label="Voltar ao início"></a>
     <nav aria-label="Navegação principal">
       <ul class="menu" id="menu">
-        <!-- data-secao liga o item do menu à seção; se a seção estiver vazia, o item some -->
         <li><a href="#sobre" data-secao="sobre">Sobre</a></li>
         <li><a href="#experiencia" data-secao="experiencia">Trajetória</a></li>
         <li><a href="#projetos" data-secao="projetos">Projetos</a></li>
@@ -57,7 +42,6 @@
   </header>
 
   <main>
-    <!-- ===== TOPO (HERO) ===== -->
     <section class="hero" id="inicio" aria-label="Apresentação">
       <div class="hero-texto">
         <p class="hero-saudacao"><span class="mono">&gt;_</span> Olá, eu sou</p>
@@ -77,12 +61,10 @@
       </div>
     </section>
 
-    <!-- ===== NÚMEROS EM DESTAQUE ===== -->
     <section class="destaques" id="destaques" aria-label="Destaques" data-secao-bloco="destaques">
       <ul class="destaques-lista" id="listaDestaques"></ul>
     </section>
 
-    <!-- ===== SOBRE ===== -->
     <section class="secao" id="sobre" data-secao-bloco="sobre">
       <header class="secao-titulo">
         <span class="mono numero-secao"></span>
@@ -108,7 +90,6 @@
       <div class="habilidades" id="listaHabilidades"></div>
     </section>
 
-    <!-- ===== TRAJETÓRIA: EXPERIÊNCIA + FORMAÇÃO ===== -->
     <section class="secao secao-alternada" id="experiencia" data-secao-bloco="experiencias">
       <header class="secao-titulo">
         <span class="mono numero-secao"></span>
@@ -127,19 +108,16 @@
       </div>
     </section>
 
-    <!-- ===== PROJETOS ===== -->
     <section class="secao" id="projetos" data-secao-bloco="projetos">
       <header class="secao-titulo">
         <span class="mono numero-secao"></span>
         <h2>Projetos</h2>
         <p>Pesquisa e desenvolvimento — da sala de aula à iniciação científica.</p>
       </header>
-      <!-- Os botões de filtro são criados a partir das "categorias" em dados.js -->
       <div class="filtros" id="filtrosProjetos" role="group" aria-label="Filtrar projetos"></div>
       <ul class="projetos" id="listaProjetos"></ul>
     </section>
 
-    <!-- ===== PUBLICAÇÕES ===== -->
     <section class="secao secao-alternada" id="publicacoes" data-secao-bloco="publicacoes">
       <header class="secao-titulo">
         <span class="mono numero-secao"></span>
@@ -149,7 +127,6 @@
       <ul class="publicacoes" id="listaPublicacoes"></ul>
     </section>
 
-    <!-- ===== CURSOS E CERTIFICAÇÕES (fica oculta enquanto a lista estiver vazia) ===== -->
     <section class="secao" id="cursos" data-secao-bloco="cursos">
       <header class="secao-titulo">
         <span class="mono numero-secao"></span>
@@ -159,7 +136,6 @@
       <ul class="cursos" id="listaCursos"></ul>
     </section>
 
-    <!-- ===== EVENTOS ===== -->
     <section class="secao secao-alternada" id="eventos" data-secao-bloco="eventos">
       <header class="secao-titulo">
         <span class="mono numero-secao"></span>
@@ -169,7 +145,6 @@
       <ul class="eventos" id="listaEventos"></ul>
     </section>
 
-    <!-- ===== CONTATO ===== -->
     <section class="secao contato" id="contato">
       <header class="secao-titulo">
         <span class="mono numero-secao"></span>
@@ -185,7 +160,6 @@
     <a href="#inicio" class="voltar-topo" aria-label="Voltar ao topo"><i class="fa-solid fa-arrow-up"></i></a>
   </footer>
 
-  <!-- dados.js PRECISA vir antes do script.js -->
   <script src="js/dados.js"></script>
   <script src="js/script.js"></script>
 </body>

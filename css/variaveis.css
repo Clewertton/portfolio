@@ -1,34 +1,23 @@
-/* =====================================================================
-   🎨 TEMA DO SITE — cores, fontes e medidas
-   Troque os valores abaixo para mudar a aparência do site inteiro.
-   Dica: use https://coolors.co para escolher combinações de cores.
-   ===================================================================== */
 :root {
-  /* Cores principais (o azul é a cor original do seu portfólio) */
-  --cor-primaria: #4f7cff;          /* botões, títulos, destaques */
-  --cor-secundaria: #2ee6c5;        /* detalhes em verde-água (o #40fed5 original, um pouco mais suave) */
+  --cor-primaria: #4f7cff;
+  --cor-secundaria: #2ee6c5;
 
-  /* Fundos (tema escuro) */
-  --fundo: #0b0f1a;                 /* fundo geral */
-  --fundo-alternado: #101627;       /* fundo das seções intercaladas */
-  --fundo-card: #151c30;            /* fundo dos cartões */
-  --borda: #232c45;                 /* linhas e bordas */
+  --fundo: #0b0f1a;
+  --fundo-alternado: #101627;
+  --fundo-card: #151c30;
+  --borda: #232c45;
 
-  /* Textos */
-  --texto: #e7ebf5;                 /* texto principal */
-  --texto-suave: #9aa4bd;           /* texto secundário */
+  --texto: #e7ebf5;
+  --texto-suave: #9aa4bd;
 
-  /* Cores dos selos de status dos projetos */
   --status-ok: #34d399;
   --status-andamento: #fbbf24;
   --status-ideia: #a78bfa;
 
-  /* Fontes */
   --fonte: "Poppins", system-ui, sans-serif;
   --fonte-mono: "JetBrains Mono", ui-monospace, monospace;
 
-  /* Medidas */
-  --largura-max: 1180px;            /* largura máxima do conteúdo */
-  --raio: 14px;                     /* arredondamento dos cantos */
+  --largura-max: 1180px;
+  --raio: 14px;
   --sombra: 0 10px 30px rgba(0, 0, 0, .35);
 }

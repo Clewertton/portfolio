@@ -1,41 +1,22 @@
 /* =====================================================================
-   📝 DADOS DO PORTFÓLIO — EDITE AQUI
+   DADOS DO PORTFÓLIO
    =====================================================================
-   Este é o ÚNICO arquivo que você precisa mexer para atualizar o
-   conteúdo do site. O HTML e o JavaScript (script.js) leem estes dados
-   e montam as seções sozinhos.
 
-   REGRAS GERAIS
-   • Textos ficam entre aspas: "assim".
-   • Cada item de uma lista fica entre chaves { ... } e é separado do
-     próximo por VÍRGULA.
-   • Para adicionar um item novo: copie um bloco { ... } existente,
-     cole logo abaixo, troque os textos e não esqueça a vírgula.
-   • Para remover: apague o bloco { ... } inteiro (e a vírgula dele).
-   • Campo que você não quer usar: deixe vazio "" — ele some do site.
    • Lista vazia [] → a seção inteira some do site e do menu.
-   • Ícones: use nomes do Font Awesome 6 (https://fontawesome.com/icons),
+   • Ícones: Font Awesome 6 (https://fontawesome.com/icons),
      por exemplo "fa-solid fa-shield-halved" ou "fa-brands fa-python".
-   • Imagens: coloque o arquivo na pasta img/ (ex.: img/projetos/ritmo.webp)
-     e escreva o caminho no campo "imagem". Prefira .webp ou .jpg com
-     até ~1200 px de largura para o site carregar rápido.
 
-   Depois de salvar, é só recarregar o index.html no navegador.
    ===================================================================== */
 
 const PORTFOLIO = {
 
-  /* -------------------------------------------------------------------
-     1) PERFIL — aparece no topo (hero), no "Sobre" e no rodapé
-     ------------------------------------------------------------------- */
+  /* 1) PERFIL — aparece no topo (hero), no "Sobre" e no rodapé */
   perfil: {
     nome: "Clewerton de Souza Santos",
-    nomeCurto: "Clewerton",            // usado na saudação "Olá, eu sou ..."
-    marca: "Clever",                   // logo do cabeçalho → "Clever.TI"
+    nomeCurto: "Clewerton",
+    marca: "Clever",
     marcaDestaque: ".TI",
 
-    // Frases que aparecem sendo "digitadas" no topo, uma depois da outra.
-    // Adicione ou remova à vontade.
     cargos: [
       "Assistente de TI na Conab",
       "Estudante de Sistemas de Informação",
@@ -43,22 +24,19 @@ const PORTFOLIO = {
       "DevSecOps & Programação Segura",
     ],
 
-    // Resumo curto do topo (1 ou 2 frases).
     resumo:
       "Estudante de Sistemas de Informação (UEA) e de Defesa Cibernética (FMF), " +
       "atuando como Assistente de TI na Companhia Nacional de Abastecimento (Conab). " +
       "Meu foco é a interseção entre Inteligência Artificial e Segurança da Informação.",
 
-    // Versão em inglês do resumo (deixe "" para esconder).
     resumoIngles:
       "Information Systems and Cyber Defense student, IT Assistant at Conab (Brazil), " +
       "focused on AI applied to cybersecurity, secure coding and DevSecOps.",
 
-    // Texto longo da seção "Sobre mim". Cada item da lista vira um parágrafo.
     sobre: [
       "Sou técnico em Informática para Internet pelo Instituto Federal do Amazonas (IFAM, 2024) " +
       "e hoje curso Sistemas de Informação na Universidade do Estado do Amazonas (UEA) e Defesa " +
-      "Cibernética no Centro Universitário Martha Falcão (FMF). Desde 2026 sou servidor público da " +
+      "Cibernética no Centro Universitário Martha Falcão (FMF). Desde 2026 sou empregado público da " +
       "Companhia Nacional de Abastecimento (Conab), onde atuo como Assistente de Tecnologia da Informação.",
 
       "Minha primeira experiência com pesquisa foi como bolsista de Iniciação Científica Júnior " +
@@ -71,33 +49,25 @@ const PORTFOLIO = {
       "elas cheguem à produção.",
     ],
 
-    // Fotos (veja a pasta img/perfil/). A foto do topo funciona melhor
-    // com fundo transparente (.png ou .webp).
     fotoTopo: "img/perfil/foto-hero.webp",
     fotoSobre: "img/perfil/foto-sobre.webp",
 
-    // Arquivo do botão "Baixar currículo". Troque o PDF em docs/ quando
-    // atualizar seu currículo (mantenha o mesmo nome ou altere aqui).
     curriculoPdf: "docs/curriculo-clewerton.pdf",
   },
 
-  /* -------------------------------------------------------------------
-     2) CONTATO E REDES — itens vazios "" não aparecem
-     ------------------------------------------------------------------- */
+  /* 2) CONTATO E REDES — */
   contato: {
-    email: "cdss.snf25@uea.edu.br",               // e-mail que aparece no site
-    whatsapp: "5597991883942",                   // só números, com 55 + DDD (o link wa.me usa isso)
-    whatsappExibicao: "(97) 99188-3942",         // como o número aparece escrito
+    email: "cdss.snf25@uea.edu.br",
+    whatsapp: "5597991883942",
+    whatsappExibicao: "(97) 99188-3942",
     localizacao: "Manaus, AM — Brasil",
     lattes: "http://lattes.cnpq.br/3433740664876690",
     github: "https://github.com/Clewertton",
     linkedin: "https://www.linkedin.com/in/clewerton-souza-288543295",
-    instagram: "",                               // opcional
+    instagram: "",
   },
 
-  /* -------------------------------------------------------------------
-     3) NÚMEROS EM DESTAQUE (faixa logo abaixo do topo)
-     ------------------------------------------------------------------- */
+  /* 3) NÚMEROS EM DESTAQUE */
   destaques: [
     { numero: "2",  texto: "graduações em andamento" },
     { numero: "1",  texto: "artigo publicado" },
@@ -105,9 +75,7 @@ const PORTFOLIO = {
     { numero: "6",  texto: "eventos e feiras" },
   ],
 
-  /* -------------------------------------------------------------------
-     4) ÁREAS DE INTERESSE / O QUE EU FAÇO (cards com ícone)
-     ------------------------------------------------------------------- */
+  /* 4) ÁREAS DE INTERESSE / O QUE EU FAÇO (cards com ícone)*/
   areas: [
     {
       icone: "fa-solid fa-brain",
@@ -141,28 +109,23 @@ const PORTFOLIO = {
     },
   ],
 
-  /* -------------------------------------------------------------------
-     5) HABILIDADES TÉCNICAS (etiquetas agrupadas)
-        Adicione grupos novos ou tecnologias dentro de "itens".
-     ------------------------------------------------------------------- */
+  /* 5) HABILIDADES TÉCNICAS (etiquetas agrupadas) */
   habilidades: [
-    { grupo: "Linguagens",        itens: ["C", "Python", "JavaScript", "PHP", "Rust", "SQL", "HTML", "CSS"] },
+    { grupo: "Linguagens",        itens: ["C", "Python", "JavaScript", "PHP", "SQL", "HTML", "CSS"] },
     { grupo: "Web & Frameworks",  itens: ["Vue.js", "Vite", "PWA", "FastAPI", "Flask"] },
     { grupo: "Modelagem & Dados", itens: ["UML (Astah)", "Modelagem ER / Relacional", "Estruturas de Dados", "Análise de dados"] },
     { grupo: "Segurança & IA",    itens: ["OWASP Top 10", "LLMs", "Machine Learning", "NLP", "scikit-learn", "Revisão segura de código"] },
-    { grupo: "Redes & Sistemas",  itens: ["Sockets TCP", "Multithreading", "Linux", "Windows"] },
+    { grupo: "Redes",             itens: ["Sockets TCP", "Multithreading"] },
     { grupo: "Ferramentas",       itens: ["Git", "GitHub", "VS Code", "Make", "Streamlit"] },
   ],
 
-  /* -------------------------------------------------------------------
-     6) EXPERIÊNCIA PROFISSIONAL E ACADÊMICA (linha do tempo)
-     ------------------------------------------------------------------- */
+  /* 6) EXPERIÊNCIA PROFISSIONAL E ACADÊMICA (linha do tempo)*/
   experiencias: [
     {
       periodo: "2026 — atual",
       cargo: "Assistente de Tecnologia da Informação",
       local: "Companhia Nacional de Abastecimento (Conab) · Manaus, AM",
-      descricao: "Servidor público concursado, 40 h semanais.",
+      descricao: "Empregado público concursado, 40 h semanais.",
     },
     {
       periodo: "2026 — atual",
@@ -182,9 +145,7 @@ const PORTFOLIO = {
     },
   ],
 
-  /* -------------------------------------------------------------------
-     7) FORMAÇÃO ACADÊMICA (linha do tempo)
-     ------------------------------------------------------------------- */
+  /* 7) FORMAÇÃO ACADÊMICA (linha do tempo) */
   formacao: [
     {
       periodo: "2026 — em andamento",
@@ -206,14 +167,12 @@ const PORTFOLIO = {
     },
   ],
 
-  /* -------------------------------------------------------------------
-     8) PROJETOS
+  /* 8) PROJETOS
         • status: "Concluído", "Em andamento" ou "Em elaboração"
         • categoria: usada pelos botões de filtro (crie as que quiser)
-        • imagem: caminho em img/projetos/ — deixe "" e o card mostra o
+        • imagem: caminho em img/projetos/, deixando "" e o card mostra o
           ícone no lugar da foto
-        • links: deixe "" para esconder o botão
-     ------------------------------------------------------------------- */
+        • links: "" esconde o botão*/
   projetos: [
     {
       titulo: "Cliente-Servidor FTP",
@@ -299,58 +258,50 @@ const PORTFOLIO = {
         "dos equipamentos, medição de massa, estado de conservação e correlação entre categoria e estado.",
       tecnologias: ["Pesquisa", "Análise de dados", "Estatística"],
       repositorio: "",
-      demo: "",
+      demo: "https://igapo.ifam.edu.br/index.php/igapo/article/view/718_vol20n012026",
     },
 
-    /* ⬇️ MODELO para um projeto novo — copie, descomente e preencha:
+    /* MODELO para um projeto novo:
     {
       titulo: "Nome do projeto",
       categoria: "Desenvolvimento",
-      status: "Concluído",
-      ano: "2027",
+      status: "status",
+      ano: "202x",
       icone: "fa-solid fa-code",
       imagem: "img/projetos/nome-do-projeto.webp",
-      descricao: "O que o projeto faz, qual problema resolve e o seu papel nele.",
+      descricao: "xxx",
       tecnologias: ["Tecnologia 1", "Tecnologia 2"],
-      repositorio: "https://github.com/seu-usuario/projeto",
-      demo: "https://link-do-projeto-no-ar.com",
+      repositorio: "",
+      demo: "",
     },
     */
   ],
 
-  /* -------------------------------------------------------------------
-     9) PUBLICAÇÕES (artigos, resumos, capítulos...)
-     ------------------------------------------------------------------- */
+  /* 9) PUBLICAÇÕES (artigos, resumos, capítulos...)*/
   publicacoes: [
     {
       ano: "2026",
       titulo: "Análise de Resíduos Sólidos de Tecnologia da Informação (TI) no IFAM Campus Coari",
       autores: "SANTOS, C. S.; LIMA, G. R. P.; GRAÇA, M. B.",
       veiculo: "IGAPÓ — Revista de Educação, Ciência e Tecnologia do IFAM, v. 20",
-      link: "",   // cole aqui o link do artigo/DOI quando tiver
+      link: "https://igapo.ifam.edu.br/index.php/igapo/article/view/718_vol20n012026/718_vol20n012026",
     },
   ],
 
-  /* -------------------------------------------------------------------
-     10) CURSOS E CERTIFICAÇÕES
-         Ainda vazio — preencha conforme for concluindo cursos.
-         Enquanto a lista estiver vazia, a seção fica oculta.
-     ------------------------------------------------------------------- */
+  /* 10) CURSOS E CERTIFICAÇÕES */
   cursos: [
-    /* ⬇️ MODELO — copie, descomente e preencha:
+    /* MODELO:
     {
       titulo: "Nome do curso ou certificação",
-      instituicao: "Cisco / Alura / Coursera / DIO ...",
-      ano: "2027",
-      cargaHoraria: "40 h",
-      certificado: "docs/certificados/nome-do-curso.pdf",  // ou um link externo
+      instituicao: "Instituição",
+      ano: "202x",
+      cargaHoraria: "xx h",
+      certificado: "docs/certificados/nome-do-curso.pdf",
     },
     */
   ],
 
-  /* -------------------------------------------------------------------
-     11) EVENTOS E PARTICIPAÇÕES
-     ------------------------------------------------------------------- */
+  /* 11) EVENTOS E PARTICIPAÇÕES*/
   eventos: [
     { ano: "2025", nome: "Chip In The Jungle", tipo: "Congresso", detalhe: "" },
     { ano: "2025", nome: "III Mostra de Banners — ENGEMAT", tipo: "Exposição", detalhe: "Missão Lógica: O Desafio do Portal Mágico" },
@@ -360,9 +311,7 @@ const PORTFOLIO = {
     { ano: "2022", nome: "Ensino e Negócios: 200 anos Gerando Independência", tipo: "Feira", detalhe: "Projeto Python Anônimo — Empreendedorismo e Inovação" },
   ],
 
-  /* -------------------------------------------------------------------
-     12) IDIOMAS — nivel de 1 a 5 (preenche as bolinhas)
-     ------------------------------------------------------------------- */
+  /* 12) IDIOMAS — nivel de 1 a 5 (preenche as bolinhas) */
   idiomas: [
     { idioma: "Português", nivel: 5, rotulo: "Nativo" },
     { idioma: "Inglês",    nivel: 3, rotulo: "Intermediário" },

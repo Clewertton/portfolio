@@ -1,22 +1,10 @@
-/* =====================================================================
-   script.js — monta o site a partir de js/dados.js
-   ---------------------------------------------------------------------
-   Normalmente você NÃO precisa editar este arquivo: para mudar textos,
-   projetos, cursos etc., edite js/dados.js.
-   Edite aqui só se quiser mudar COMO um item é exibido (o HTML de um
-   card, por exemplo). Cada seção tem uma função "renderizar..." própria.
-   ===================================================================== */
-
 (() => {
-  const D = PORTFOLIO;               // atalho para os dados
+  const D = PORTFOLIO;
   const $ = (id) => document.getElementById(id);
 
-  /* Escapa texto antes de colocar no HTML (evita quebrar a página
-     se algum texto tiver <, > ou &). */
   const esc = (t = "") =>
     String(t).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 
-  /* Esconde uma seção (e o item dela no menu) quando a lista está vazia. */
   function esconderSeVazio(lista, idSecao) {
     if (lista && lista.length) return false;
     const secao = $(idSecao);
@@ -26,7 +14,6 @@
     return true;
   }
 
-  /* ---------------- Perfil / topo ---------------- */
   function renderizarPerfil() {
     const p = D.perfil;
     $("logo").innerHTML = `${esc(p.marca)}<span>${esc(p.marcaDestaque)}</span>`;
@@ -48,7 +35,6 @@
     $("ano").textContent = new Date().getFullYear();
   }
 
-  /* Lista de contatos/redes. Cada item só aparece se o campo estiver preenchido. */
   function itensDeContato() {
     const c = D.contato;
     return [
@@ -66,13 +52,11 @@
     const itens = itensDeContato();
     const externo = (url) => (url.startsWith("http") ? ' target="_blank" rel="noopener"' : "");
 
-    // Ícones redondos no topo (sem a localização)
     $("heroRedes").innerHTML = itens
       .filter((i) => i.link)
       .map((i) => `<li><a href="${esc(i.link)}"${externo(i.link)} aria-label="${esc(i.nome)}" title="${esc(i.nome)}"><i class="${esc(i.icone)}"></i></a></li>`)
       .join("");
 
-    // Cartões na seção Contato
     $("listaContato").innerHTML = itens
       .map((i) => {
         const conteudo = `<i class="${esc(i.icone)}"></i><span><small>${esc(i.nome)}</small>${esc(i.rotulo)}</span>`;
@@ -82,7 +66,6 @@
       })
       .join("");
 
-    // Informações rápidas na seção Sobre
     $("sobreInfos").innerHTML = itens
       .filter((i) => ["Localização", "E-mail", "Lattes"].includes(i.nome))
       .map((i) =>
@@ -93,13 +76,11 @@
       .join("");
   }
 
-  /* ---------------- Efeito de digitação no topo ---------------- */
   function iniciarDigitacao() {
     const alvo = $("digitando");
     const frases = D.perfil.cargos || [];
     if (!frases.length) return;
 
-    // Quem prefere menos animação vê só a primeira frase, parada.
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
       alvo.textContent = frases[0];
       return;
@@ -111,14 +92,13 @@
       letra += apagando ? -1 : 1;
       alvo.textContent = texto.slice(0, letra);
 
-      let espera = apagando ? 35 : 75;                         // velocidade (ms por letra)
-      if (!apagando && letra === texto.length) { espera = 1800; apagando = true; }   // pausa com a frase completa
+      let espera = apagando ? 35 : 75;
+      if (!apagando && letra === texto.length) { espera = 1800; apagando = true; }
       else if (apagando && letra === 0) { apagando = false; frase = (frase + 1) % frases.length; espera = 400; }
       setTimeout(passo, espera);
     })();
   }
 
-  /* ---------------- Destaques, áreas, habilidades, idiomas ---------------- */
   function renderizarDestaques() {
     if (esconderSeVazio(D.destaques, "destaques")) return;
     $("listaDestaques").innerHTML = D.destaques
@@ -150,7 +130,6 @@
         .join("");
   }
 
-  /* ---------------- Linha do tempo (experiência e formação) ---------------- */
   function itemLinhaTempo(periodo, titulo, subtitulo, descricao) {
     return `<li>
       <span class="periodo mono">${esc(periodo)}</span>
@@ -166,7 +145,6 @@
     $("listaFormacao").innerHTML = D.formacao.map((f) => itemLinhaTempo(f.periodo, f.curso, f.instituicao, f.descricao)).join("");
   }
 
-  /* ---------------- Projetos (com filtro por categoria) ---------------- */
   function renderizarProjetos() {
     if (esconderSeVazio(D.projetos, "projetos")) return;
 
@@ -198,9 +176,8 @@
       })
       .join("");
 
-    // Botões de filtro: "Todos" + uma categoria por projeto (sem repetir)
     const categorias = ["Todos", ...new Set(D.projetos.map((p) => p.categoria).filter(Boolean))];
-    if (categorias.length <= 2) return; // com uma categoria só, filtro não faz sentido
+    if (categorias.length <= 2) return;
     const filtros = $("filtrosProjetos");
     filtros.innerHTML = categorias
       .map((c, i) => `<button type="button" class="filtro${i === 0 ? " ativo" : ""}" data-filtro="${esc(c)}" aria-pressed="${i === 0}">${esc(c)}</button>`)
@@ -216,7 +193,6 @@
     });
   }
 
-  /* ---------------- Publicações, cursos, eventos ---------------- */
   function renderizarPublicacoes() {
     if (esconderSeVazio(D.publicacoes, "publicacoes")) return;
     $("listaPublicacoes").innerHTML = D.publicacoes
@@ -256,7 +232,6 @@
       .join("");
   }
 
-  /* ---------------- Interações: menu, cabeçalho, animações ---------------- */
   function iniciarInteracoes() {
     const botao = $("botaoMenu");
     const menu = $("menu");
@@ -274,13 +249,11 @@
     });
     menu.addEventListener("click", (e) => { if (e.target.closest("a")) fecharMenu(); });
 
-    // Cabeçalho ganha fundo ao rolar a página
     const cabecalho = $("cabecalho");
     const aoRolar = () => cabecalho.classList.toggle("rolado", window.scrollY > 20);
     window.addEventListener("scroll", aoRolar, { passive: true });
     aoRolar();
 
-    // Destaca no menu a seção que está na tela
     const links = [...menu.querySelectorAll("a[data-secao]")];
     const observadorMenu = new IntersectionObserver((entradas) => {
       entradas.forEach((en) => {
@@ -290,7 +263,6 @@
     }, { rootMargin: "-45% 0px -50% 0px" });
     document.querySelectorAll("main section[id]").forEach((s) => observadorMenu.observe(s));
 
-    // Animação de "aparecer" ao rolar
     const observadorAnim = new IntersectionObserver((entradas, obs) => {
       entradas.forEach((en) => { if (en.isIntersecting) { en.target.classList.add("visivel"); obs.unobserve(en.target); } });
     }, { threshold: 0.12 });
@@ -298,13 +270,11 @@
       .forEach((el) => { el.classList.add("revelar"); observadorAnim.observe(el); });
   }
 
-  /* Numera as seções visíveis (01., 02., ...) — se uma seção some, a numeração se ajusta sozinha */
   function numerarSecoes() {
     [...document.querySelectorAll("main section:not([hidden]) .numero-secao")]
       .forEach((el, i) => { el.textContent = String(i + 1).padStart(2, "0") + "."; });
   }
 
-  /* ---------------- Liga tudo ---------------- */
   renderizarPerfil();
   renderizarContato();
   renderizarDestaques();

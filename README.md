@@ -9,7 +9,6 @@ hospedado no GitHub Pages.
 
 ```
 ├── index.html            ← estrutura das seções (quase nunca precisa mexer)
-├── .nojekyll             ← diz ao GitHub Pages para publicar os arquivos como estão
 ├── js/
 │   ├── dados.js          ← ✏️ TODO O CONTEÚDO DO SITE (edite aqui)
 │   └── script.js         ← monta as seções a partir do dados.js
@@ -25,7 +24,7 @@ hospedado no GitHub Pages.
 
 ## Como atualizar
 
-Tudo é feito em **`js/dados.js`**. O arquivo tem comentários em cada bloco e modelos prontos para copiar.
+Tudo é feito em **`js/dados.js`**. Projetos e cursos têm um modelo comentado no fim da lista, pronto para copiar.
 
 | Quero…                         | Onde em `dados.js`                                          |
 |--------------------------------|-------------------------------------------------------------|
