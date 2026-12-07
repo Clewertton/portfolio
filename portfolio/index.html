@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- ✏️ SEO: título e descrição que aparecem no Google e ao compartilhar o link -->
+  <title>Clewerton Santos | IA, Segurança da Informação e DevSecOps</title>
+  <meta name="description" content="Portfólio de Clewerton de Souza Santos — Assistente de TI na Conab, estudante de Sistemas de Informação (UEA) e Defesa Cibernética (FMF). IA aplicada à segurança cibernética.">
+  <meta name="author" content="Clewerton de Souza Santos">
+  <meta property="og:title" content="Clewerton Santos | Portfólio">
+  <meta property="og:description" content="IA aplicada à Segurança da Informação, DevSecOps e Engenharia de Software.">
+  <meta property="og:url" content="https://clewertton.github.io/portfolio/">
+  <meta property="og:image" content="https://clewertton.github.io/portfolio/img/perfil/foto-sobre.webp">
+  <meta name="theme-color" content="#0b0f1a">
+  <link rel="icon" href="img/perfil/favicon.svg" type="image/svg+xml">
+
+  <!-- Fontes e ícones -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" integrity="sha512-iecdLmaskl7CVkqkXNQ/ZH/XLlvWZOJyj7Yy7tcenmpD1ypASozpmT/E0iPtmFIB46ZmdtAc9eNBvH0H/ZpiBw==" crossorigin="anonymous" referrerpolicy="no-referrer">
+
+  <!-- Estilos: variaveis.css = cores e fontes (troque o tema por lá) -->
+  <link rel="stylesheet" href="css/variaveis.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <!--
+    ============================================================
+    COMO ESTE SITE FUNCIONA
+    O conteúdo (textos, projetos, cursos, eventos...) NÃO fica
+    neste HTML: ele está em js/dados.js. Este arquivo só tem a
+    "estrutura" das seções; o js/script.js preenche cada uma.
+    Para criar uma seção nova, veja o passo a passo no README.md.
+    ============================================================
+  -->
+
+  <!-- ===== CABEÇALHO / MENU ===== -->
+  <header class="cabecalho" id="cabecalho">
+    <a href="#inicio" class="logo" id="logo" aria-label="Voltar ao início"></a>
+    <nav aria-label="Navegação principal">
+      <ul class="menu" id="menu">
+        <!-- data-secao liga o item do menu à seção; se a seção estiver vazia, o item some -->
+        <li><a href="#sobre" data-secao="sobre">Sobre</a></li>
+        <li><a href="#experiencia" data-secao="experiencia">Trajetória</a></li>
+        <li><a href="#projetos" data-secao="projetos">Projetos</a></li>
+        <li><a href="#publicacoes" data-secao="publicacoes">Publicações</a></li>
+        <li><a href="#cursos" data-secao="cursos">Cursos</a></li>
+        <li><a href="#eventos" data-secao="eventos">Eventos</a></li>
+        <li><a href="#contato" data-secao="contato" class="menu-destaque">Contato</a></li>
+      </ul>
+    </nav>
+    <button class="botao-menu" id="botaoMenu" aria-label="Abrir menu" aria-expanded="false" aria-controls="menu">
+      <i class="fa-solid fa-bars"></i>
+    </button>
+  </header>
+
+  <main>
+    <!-- ===== TOPO (HERO) ===== -->
+    <section class="hero" id="inicio" aria-label="Apresentação">
+      <div class="hero-texto">
+        <p class="hero-saudacao"><span class="mono">&gt;_</span> Olá, eu sou</p>
+        <h1 class="hero-nome" id="heroNome"></h1>
+        <p class="hero-cargo mono"><span id="digitando"></span><span class="cursor">|</span></p>
+        <p class="hero-resumo" id="heroResumo"></p>
+        <p class="hero-resumo-en" id="heroResumoEn" lang="en"></p>
+        <div class="hero-botoes">
+          <a class="botao botao-primario" id="botaoCurriculo" download><i class="fa-solid fa-download"></i> Baixar currículo</a>
+          <a class="botao botao-secundario" href="#projetos"><i class="fa-solid fa-folder-open"></i> Ver projetos</a>
+        </div>
+        <ul class="redes" id="heroRedes" aria-label="Redes e contatos"></ul>
+      </div>
+      <div class="hero-foto">
+        <div class="hero-foto-fundo" aria-hidden="true"></div>
+        <img id="heroFoto" alt="Foto de Clewerton de Souza Santos" width="900" height="1245">
+      </div>
+    </section>
+
+    <!-- ===== NÚMEROS EM DESTAQUE ===== -->
+    <section class="destaques" id="destaques" aria-label="Destaques" data-secao-bloco="destaques">
+      <ul class="destaques-lista" id="listaDestaques"></ul>
+    </section>
+
+    <!-- ===== SOBRE ===== -->
+    <section class="secao" id="sobre" data-secao-bloco="sobre">
+      <header class="secao-titulo">
+        <span class="mono numero-secao"></span>
+        <h2>Sobre mim</h2>
+        <p>Um pouco da minha trajetória e do que me move.</p>
+      </header>
+      <div class="sobre-grade">
+        <figure class="sobre-foto">
+          <img id="sobreFoto" alt="Retrato de Clewerton de Souza Santos" loading="lazy" width="700" height="829">
+        </figure>
+        <div class="sobre-conteudo">
+          <h3 id="sobreNome"></h3>
+          <div id="sobreTexto"></div>
+          <ul class="sobre-infos" id="sobreInfos"></ul>
+          <div class="idiomas" id="idiomas"></div>
+        </div>
+      </div>
+
+      <h3 class="subtitulo">Áreas de interesse</h3>
+      <ul class="areas" id="listaAreas"></ul>
+
+      <h3 class="subtitulo">Habilidades técnicas</h3>
+      <div class="habilidades" id="listaHabilidades"></div>
+    </section>
+
+    <!-- ===== TRAJETÓRIA: EXPERIÊNCIA + FORMAÇÃO ===== -->
+    <section class="secao secao-alternada" id="experiencia" data-secao-bloco="experiencias">
+      <header class="secao-titulo">
+        <span class="mono numero-secao"></span>
+        <h2>Trajetória</h2>
+        <p>Experiência profissional, pesquisa e formação acadêmica.</p>
+      </header>
+      <div class="trajetoria">
+        <div>
+          <h3 class="subtitulo"><i class="fa-solid fa-briefcase"></i> Experiência</h3>
+          <ol class="linha-tempo" id="listaExperiencias"></ol>
+        </div>
+        <div>
+          <h3 class="subtitulo"><i class="fa-solid fa-graduation-cap"></i> Formação</h3>
+          <ol class="linha-tempo" id="listaFormacao"></ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== PROJETOS ===== -->
+    <section class="secao" id="projetos" data-secao-bloco="projetos">
+      <header class="secao-titulo">
+        <span class="mono numero-secao"></span>
+        <h2>Projetos</h2>
+        <p>Pesquisa e desenvolvimento — da sala de aula à iniciação científica.</p>
+      </header>
+      <!-- Os botões de filtro são criados a partir das "categorias" em dados.js -->
+      <div class="filtros" id="filtrosProjetos" role="group" aria-label="Filtrar projetos"></div>
+      <ul class="projetos" id="listaProjetos"></ul>
+    </section>
+
+    <!-- ===== PUBLICAÇÕES ===== -->
+    <section class="secao secao-alternada" id="publicacoes" data-secao-bloco="publicacoes">
+      <header class="secao-titulo">
+        <span class="mono numero-secao"></span>
+        <h2>Publicações</h2>
+        <p>Produção bibliográfica.</p>
+      </header>
+      <ul class="publicacoes" id="listaPublicacoes"></ul>
+    </section>
+
+    <!-- ===== CURSOS E CERTIFICAÇÕES (fica oculta enquanto a lista estiver vazia) ===== -->
+    <section class="secao" id="cursos" data-secao-bloco="cursos">
+      <header class="secao-titulo">
+        <span class="mono numero-secao"></span>
+        <h2>Cursos e certificações</h2>
+        <p>Aprendizado contínuo.</p>
+      </header>
+      <ul class="cursos" id="listaCursos"></ul>
+    </section>
+
+    <!-- ===== EVENTOS ===== -->
+    <section class="secao secao-alternada" id="eventos" data-secao-bloco="eventos">
+      <header class="secao-titulo">
+        <span class="mono numero-secao"></span>
+        <h2>Eventos e participações</h2>
+        <p>Congressos, mostras, feiras e organização.</p>
+      </header>
+      <ul class="eventos" id="listaEventos"></ul>
+    </section>
+
+    <!-- ===== CONTATO ===== -->
+    <section class="secao contato" id="contato">
+      <header class="secao-titulo">
+        <span class="mono numero-secao"></span>
+        <h2>Vamos conversar?</h2>
+        <p>Aberto a oportunidades de pesquisa, estágio e projetos em IA e segurança.</p>
+      </header>
+      <ul class="contato-lista" id="listaContato"></ul>
+    </section>
+  </main>
+
+  <footer class="rodape">
+    <p>© <span id="ano"></span> <span id="rodapeNome"></span> · Feito com HTML, CSS e JavaScript</p>
+    <a href="#inicio" class="voltar-topo" aria-label="Voltar ao topo"><i class="fa-solid fa-arrow-up"></i></a>
+  </footer>
+
+  <!-- dados.js PRECISA vir antes do script.js -->
+  <script src="js/dados.js"></script>
+  <script src="js/script.js"></script>
+</body>
+</html>
